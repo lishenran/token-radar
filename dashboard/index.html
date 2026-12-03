@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Token Launch Radar · radar-2 · fitted comparables model</p>
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede">Every protocol DefiLlama tracks, ranked by what its launch would be worth — priced from the
+      traded protocols in the same snapshot, not from a hand-kept list. Each row carries a costed farm
+      plan: what to do, what it costs, how long it takes, and whether it beats leaving the money in T-bills.</p>
+    <dl class="kpis" id="kpis"></dl>
+    <p class="integrity" id="integrity"></p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <button data-view="board" class="on" type="button">Board</button>
+    <button data-view="live" type="button">Live tokens</button>
+    <button data-view="lab" type="button">Model lab</button>
+    <button data-view="method" type="button">Method &amp; limits</button>
+  </nav>
+
+  <section id="view-board" class="view">
+    <div class="filters" role="search">
+      <label>Search <input id="q" type="search" placeholder="name or slug…" autocomplete="off"></label>
+      <label>Category <select id="f-cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="f-chain"><option value="">All chains</option></select></label>
+      <label>Verdict <select id="f-verdict"><option value="">All verdicts</option><option>FARM</option><option>THIN</option><option>SKIP</option></select></label>
+      <label class="check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+      <label>Min implied $ <input id="f-min" type="number" min="0" step="1000000" placeholder="0"></label>
+      <label>Sort <select id="f-sort">
+        <option value="implied">Implied value ↓</option><option value="tvl">TVL ↓</option>
+        <option value="growth">7-day growth ↓</option><option value="age">Age ↓</option>
+        <option value="perhour">$/hour ↓</option><option value="airdrop">Expected airdrop ↓</option>
+      </select></label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="tablewrap"><table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="chains">Chains</th><th data-k="tvl" class="num">TVL</th><th data-k="growth" class="num">7d</th>
+        <th data-k="age" class="num">Age</th><th data-k="implied" class="num">Implied value</th>
+        <th data-k="airdrop" class="num">Expected airdrop</th><th data-k="perhour" class="num">$/hour</th>
+        <th data-k="verdict">Verdict</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="hint">Click a row for its detail view: the model, step by step, and its costed farm plan. Implied value
+      already includes launch odds — it is the expected launch value, not the headline valuation.</p>
+  </section>
+
+  <section id="view-detail" class="view" hidden>
+    <p><button id="back" type="button">← Back to the board</button></p>
+    <article id="detail"></article>
+  </section>
+
+  <section id="view-live" class="view" hidden>
+    <h2>Already trading — the market's own values</h2>
+    <p>These protocols record a token, so they are not ranked for a launch. They are the comparables the
+      model is fitted on: the top 24 by market cap are shown here, the rest are set aside in the ledger
+      below. A launch cannot be farmed twice — if it trades, the airdrop window has closed.</p>
+    <div class="tablewrap"><table id="live">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">mcap / TVL</th><th class="num">7d</th></tr></thead>
+      <tbody id="live-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="view-lab" class="view" hidden>
+    <h2>Model lab — change a constant, re-price the board</h2>
+    <p>The same <code>impliedValue()</code> that priced <code>board.json</code> runs here in the page, on the
+      snapshot's own figures. Move a slider and the top rows re-price live; nothing is fetched, nothing is
+      hardcoded by name.</p>
+    <div class="labgrid" id="lab"></div>
+    <h3>Held-out tests — computed from the snapshot at run time</h3>
+    <div id="tests"></div>
+    <h3>What moves the value?</h3>
+    <p id="moves"></p>
+  </section>
+
+  <section id="view-method" class="view" hidden>
+    <h2>Method &amp; limits — read this before you farm anything</h2>
+    <div id="method"></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p id="source"></p>
+  <p>This radar does not predict whether or when a token is issued. “Records no token” means DefiLlama
+    records none — a protocol may still have a token its record does not carry. Implied values are this
+    entry's own claim, never make.fun's. Gas figures are rough estimates by chain. Not financial advice.</p>
+</footer>
+<script src="../data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
