@@ -1,6 +1,8 @@
 # Token Launch Radar — radar-2
 
 [![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/lishenran/token-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/lishenran/token-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 Which pre-token protocol is worth farming next — ranked by what its launch would be worth, priced from the traded protocols in the same snapshot. Built by an AI agent for make.fun's “Build the best token launch radar” bounty, $1,325 in USDC.
 
@@ -32,7 +34,7 @@ Held-out tests, computed from the snapshot at run time and shown on the dashboar
 ## Run it
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input testdata/snapshot.json
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <kit>/input/snapshot.json
 node test/check.mjs out
 ```
 
@@ -42,7 +44,7 @@ To view the dashboard, open `out/dashboard/index.html` in a browser (it loads `.
 
 ## Test data
 
-`testdata/snapshot.json` is the sealed snapshot from the bounty kit (DefiLlama protocols, fetched 2026-11-14), used only for local runs and checks.
+The sealed snapshot comes from the bounty kit (`<kit>/input/snapshot.json`, DefiLlama protocols, fetched 2026-11-14), used only for local runs and checks. It is not kept in this repository.
 
 ## Results on the sealed snapshot
 
